@@ -611,6 +611,10 @@ jobs:
           path: RStudio-installer.exe
           retention-days: 7
 
+      - name: Run C++ unit tests (core, rsession)
+        shell: cmd
+        run: cd package\win32\build\src\cpp && rstudio-tests.bat --scope core,rsession
+
   # Reads the Windows shard count from .github/e2e/shards.json and republishes
   # it as job outputs: the e2e job's strategy.matrix cannot read a file or an
   # env value itself, so the one declaration has to pass through here.
